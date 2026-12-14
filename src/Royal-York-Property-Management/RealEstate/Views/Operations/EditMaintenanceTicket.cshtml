@@ -1,0 +1,79 @@
+@model InfraStructure.ViewModels.MaintenanceTicketCreateVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Update Maintenance Ticket";
+    var propertyOptions = ViewBag.PropertyOptions as List<InfraStructure.ViewModels.PropertyOptionVm> ?? new();
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="royal-ops-section">
+                    <p class="text-primary fw-bold mb-2">Maintenance Workflow</p>
+                    <h1 class="mb-3">Update Ticket @Model.TicketCode</h1>
+
+                    <form asp-action="EditMaintenanceTicket" asp-controller="Operations" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="Id" type="hidden" />
+                        <input asp-for="TicketCode" type="hidden" />
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PropertyId" class="form-label">Property</label>
+                                <select id="maintenanceEditPropertyId" asp-for="PropertyId" class="form-select">
+                                    @foreach (var property in propertyOptions)
+                                    {
+                                        <option value="@property.Id">@property.Title</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="IssueType" class="form-label">Issue Type</label>
+                                <input id="maintenanceEditIssueType" asp-for="IssueType" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="RequesterName" class="form-label">Requester Name</label>
+                                <input id="maintenanceEditRequesterName" asp-for="RequesterName" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="RequesterEmail" class="form-label">Requester Email</label>
+                                <input id="maintenanceEditRequesterEmail" asp-for="RequesterEmail" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Priority" class="form-label">Priority</label>
+                                <select id="maintenanceEditPriority" asp-for="Priority" class="form-select">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <select id="maintenanceEditStatus" asp-for="Status" class="form-select">
+                                    <option>Open</option>
+                                    <option>In Progress</option>
+                                    <option>Completed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="AssignedTo" class="form-label">Assigned To</label>
+                                <input id="maintenanceEditAssignedTo" asp-for="AssignedTo" class="form-control" />
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea id="maintenanceEditDescription" asp-for="Description" class="form-control" rows="5"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button id="maintenanceEditSubmit" type="submit" class="btn btn-primary">Save Changes</button>
+                            <a asp-action="Maintenance" asp-controller="Operations" class="btn btn-outline-primary">Back to Tickets</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

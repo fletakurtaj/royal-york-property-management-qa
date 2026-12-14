@@ -1,0 +1,79 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+    var firstName = Context.Session.GetString("FirstName");
+    var userRole = Context.Session.GetString("UserRole") ?? "Owner";
+    var roleCopy = userRole switch
+    {
+        "Admin" => "Oversee platform access, portfolio performance, and company-wide operations.",
+        "Manager" => "Coordinate leasing, maintenance, documents, and daily operational flow.",
+        "Staff" => "Handle operational follow-up, showing requests, and maintenance coordination.",
+        "Tenant" => "Track available properties, payments, and maintenance activity from one place.",
+        _ => "Manage listings, review active property data, and keep your portfolio ready."
+    };
+}
+
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-dashboard-hero">
+            <p class="text-primary fw-bold mb-2">Royal York @userRole Portal</p>
+            <h3 class="display-5 mb-3">Welcome @firstName</h3>
+            <p class="mb-0">@roleCopy</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            @if (userRole != "Tenant")
+            {
+            <div class="col-md-4">
+                <a class="royal-dashboard-link" asp-controller="Property" asp-action="ShowOwnerPropertyList">
+                    <i class="fa fa-building text-primary"></i>
+                    <span>Portfolio</span>
+                </a>
+            </div>
+            }
+            @if (userRole != "Tenant")
+            {
+            <div class="col-md-4">
+                <a class="royal-dashboard-link" asp-controller="Property" asp-action="AddProperty">
+                    <i class="fa fa-plus-circle text-primary"></i>
+                    <span>Add New Listing</span>
+                </a>
+            </div>
+            }
+            <div class="col-md-4">
+                <a class="royal-dashboard-link" asp-controller="Owner" asp-action="Profile">
+                    <i class="fa fa-user-check text-primary"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a class="royal-dashboard-link" asp-controller="Operations" asp-action="Maintenance">
+                    <i class="fa fa-screwdriver-wrench text-primary"></i>
+                    <span>Maintenance Tickets</span>
+                </a>
+            </div>
+            @if (userRole == "Admin" || userRole == "Manager" || userRole == "Staff")
+            {
+                <div class="col-md-4">
+                    <a class="royal-dashboard-link" asp-controller="Operations" asp-action="Index">
+                        <i class="fa fa-chart-line text-primary"></i>
+                        <span>Operations Hub</span>
+                    </a>
+                </div>
+            }
+            @if (userRole == "Admin" || userRole == "Manager")
+            {
+                <div class="col-md-4">
+                    <a class="royal-dashboard-link" asp-controller="Operations" asp-action="Roles">
+                        <i class="fa fa-user-shield text-primary"></i>
+                        <span>Roles & Access</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

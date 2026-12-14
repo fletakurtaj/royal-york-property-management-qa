@@ -1,0 +1,54 @@
+@model List<InfraStructure.ViewModels.PaymentRecordVm>
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Payments";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Financial Operations</p>
+            <h1 class="mb-3">Payment Records</h1>
+            <p class="mb-0">Track rent collection by property, tenant, method, due date, and settlement status.</p>
+        </div>
+
+        <section class="royal-ops-section mt-4">
+            <div class="d-flex gap-3 mb-3">
+                <a asp-action="CreatePayment" asp-controller="Operations" class="btn btn-primary">Create Payment</a>
+                <a asp-action="Agreements" asp-controller="Operations" class="btn btn-outline-primary">Back to Agreements</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Tenant</th>
+                            <th>Property</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Due</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var payment in Model)
+                        {
+                            <tr>
+                                <td>@payment.TenantName</td>
+                                <td>@payment.PropertyName</td>
+                                <td>$@payment.Amount.ToString("N0")</td>
+                                <td>@payment.Method</td>
+                                <td>@payment.Status</td>
+                                <td>@payment.DueDate.ToString("MMM d, yyyy")</td>
+                                <td>
+                                    <a asp-action="EditPayment" asp-controller="Operations" asp-route-id="@payment.Id" class="btn btn-sm btn-outline-primary">Update</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>

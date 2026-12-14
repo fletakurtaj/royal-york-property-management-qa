@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 1,
+    "FirstName": "Ariana",
+    "LastName": "Stone",
+    "Email": "admin@royalyork.com",
+    "Role": "Admin",
+    "TemporaryPassword": "Password123",
+    "MustChangePassword": false,
+    "Active": true
+  },
+  {
+    "Id": 2,
+    "FirstName": "Mason",
+    "LastName": "Reed",
+    "Email": "manager@royalyork.com",
+    "Role": "Manager",
+    "TemporaryPassword": "Password123",
+    "MustChangePassword": false,
+    "Active": true
+  },
+  {
+    "Id": 3,
+    "FirstName": "Liam",
+    "LastName": "Carter",
+    "Email": "liam.carter@royalyork.com",
+    "Role": "Staff",
+    "TemporaryPassword": "12345678",
+    "MustChangePassword": true,
+    "Active": false
+  }
+]

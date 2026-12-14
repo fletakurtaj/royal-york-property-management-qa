@@ -1,0 +1,82 @@
+@model InfraStructure.ViewModels.OperationsDashboardVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Roles and Access";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Authorization Matrix</p>
+            <h1 class="mb-3">Roles and Permissions</h1>
+            <p class="mb-0">This view maps the main system roles required by the project: Admin, Manager, Staff, Tenant, and Owner.</p>
+        </div>
+
+        <section class="royal-ops-section mt-4">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Authentication</th>
+                            <th>Property Access</th>
+                            <th>Operations Access</th>
+                            <th>Reporting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Admin</td>
+                            <td>Create and manage all accounts</td>
+                            <td>Full create, edit, categorize, archive</td>
+                            <td>Approve workflows, moderate tickets, oversee payments</td>
+                            <td>Company-wide analytics and finance</td>
+                        </tr>
+                        <tr>
+                            <td>Manager</td>
+                            <td>Secure login with operational permissions</td>
+                            <td>Edit listings, upload documents and media</td>
+                            <td>Verify applications, assign technicians, monitor payments</td>
+                            <td>Portfolio and collections view</td>
+                        </tr>
+                        <tr>
+                            <td>Owner</td>
+                            <td>Profile-based sign in and session access</td>
+                            <td>Manage assigned assets and owner profile details</td>
+                            <td>See lease status, maintenance progress, and billing</td>
+                            <td>Owner dashboard and financial summary</td>
+                        </tr>
+                        <tr>
+                            <td>Staff</td>
+                            <td>Secure staff portal login with internal company account</td>
+                            <td>View operational property context for assigned workflows</td>
+                            <td>Handle showing requests, maintenance tracking, and day-to-day coordination</td>
+                            <td>Operational snapshots only</td>
+                        </tr>
+                        <tr>
+                            <td>Tenant</td>
+                            <td>Registered account with verification workflow</td>
+                            <td>Browse available or occupied properties</td>
+                            <td>Submit maintenance requests and rent payments</td>
+                            <td>Personal account activity only</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="row g-4 mt-1">
+            @foreach (var role in Model.Roles)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="royal-metric-card h-100">
+                        <span>@role.RoleName</span>
+                        <strong>@role.AccessLevel</strong>
+                        <small>@role.Responsibility</small>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

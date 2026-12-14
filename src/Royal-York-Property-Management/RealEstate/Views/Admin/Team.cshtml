@@ -1,0 +1,112 @@
+@model InfraStructure.ViewModels.TeamMemberCreateVm
+@using InfraStructure.ViewModels
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Team Management";
+    var teamMembers = ViewBag.TeamMembers as List<TeamMemberVm> ?? new List<TeamMemberVm>();
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Internal Team Controls</p>
+            <h1 class="mb-3">Create Royal York Team Profiles</h1>
+            <p class="mb-0">Admins and managers can create internal team members with a starting password. On first login, the team member can be required to change it.</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-5">
+                <section class="royal-ops-section">
+                    <h4 class="mb-3">New Team Member</h4>
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+                    }
+                    @if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.SuccessMessage</div>
+                    }
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+
+                    <form asp-action="Team" asp-controller="Admin" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label">First Name</label>
+                                <input id="teamFirstName" asp-for="FirstName" class="form-control" required />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label">Last Name</label>
+                                <input id="teamLastName" asp-for="LastName" class="form-control" required />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input id="teamEmail" asp-for="Email" class="form-control" type="email" required />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Role" class="form-label">Role</label>
+                                <select id="teamRole" asp-for="Role" class="form-select" required>
+                                    <option value="Staff">Staff</option>
+                                    <option value="Manager">Manager</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                                <span asp-validation-for="Role" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="InitialPassword" class="form-label">Initial Password</label>
+                                <input id="teamInitialPassword" asp-for="InitialPassword" class="form-control" type="password" required />
+                                <span asp-validation-for="InitialPassword" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="MustChangePassword" class="form-label">First Login Password Change</label>
+                                <select id="teamMustChangePassword" asp-for="MustChangePassword" class="form-select">
+                                    <option value="true">Required</option>
+                                    <option value="false">Not Required</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Active" class="form-label">Status</label>
+                                <select id="teamActive" asp-for="Active" class="form-select">
+                                    <option value="true">Active</option>
+                                    <option value="false">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="addTeamMemberSubmit" type="submit" class="btn btn-primary mt-4">Add Team Member</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="col-lg-7">
+                <section class="royal-ops-section">
+                    <h4 class="mb-3">Current Staff</h4>
+                    @foreach (var member in teamMembers)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@member.FirstName @member.LastName</strong>
+                                <span>@member.Email - @member.Role</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <small>@(member.MustChangePassword ? "Temp Password Active" : "Ready")</small>
+                                <a asp-action="EditTeamMember" asp-controller="Admin" asp-route-id="@member.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                @if ((Context.Session.GetString("UserRole") ?? string.Empty) == "Admin")
+                                {
+                                    <a asp-action="ResetTeamMemberPassword" asp-controller="Admin" asp-route-id="@member.Id" class="btn btn-sm btn-outline-danger">Reset Password</a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,568 @@
+@import url('loginpage.css');
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  margin:0;
+  padding:0;
+}
+
+
+
+/*------------------------------------------------SignUp command Login CSs-----------------------------------*/
+/* Made with love by Mutiullah Samim*/
+
+
+
+.signup-body {
+    
+    background-image: url('../images/loginbg1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100%;
+    font-family: 'Numans', sans-serif;
+}
+
+.container {
+    height: 100%;
+    align-content: center;
+}
+
+.card {
+    height: auto;
+    margin-top: 5%;
+    margin-bottom: auto;
+    width: 400px;
+    background-color: rgba(0,0,0,0.5) !important;
+
+}
+
+.social_icon span {
+    font-size: 60px;
+    margin-left: 10px;
+    /*color: #FFC312; yellow color*/
+    color: #00B98E;
+}
+
+    .social_icon span:hover {
+        color: white;
+        cursor: pointer;
+    }
+
+.card-header h2 {
+    color: white;
+    text-align:center
+}
+
+.social_icon {
+    position: absolute;
+    right: 20px;
+    top: -45px;
+}
+
+.input-group-prepend span {
+    width: 50px;
+    background-color: #FFC312;
+    color: black;
+    border: 0 !important;
+}
+
+input:focus {
+    outline: 0 0 0 0 !important;
+    box-shadow: 0 0 0 0 !important;
+}
+
+.remember {
+    color: white;
+}
+
+    .remember input {
+        width: 20px;
+        height: 20px;
+        margin-left: 15px;
+        margin-right: 5px;
+    }
+
+.login_btn {
+    color: white !important;
+    background-color: #FFC312;
+    width: 100px;
+}
+
+    .login_btn:hover {
+        color: black !important;
+        background-color: #FFC312 !important;
+    }
+
+.links {
+    color: white;
+}
+
+    .links a:hover {
+        color: #FFC312 !important;
+    }
+
+/*css form user color-profile view*/
+
+.OwnerProfile{
+
+    margin:5% 5%;
+}
+
+
+.property-image {
+    max-width: 100%;
+    height: 240px !important;
+}
+
+
+/*Css for property details font*/
+.large-text {
+    font-size: 1.25em; /* Adjust the size as needed */
+    font-weight: bold; /* Optional: make the text bold */
+}
+
+.royal-brand-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.royal-role-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(0, 185, 142, .12);
+    color: #087b62;
+    font-size: .88rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.royal-kicker {
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.royal-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.royal-audience-card,
+.royal-stat-card,
+.royal-service-card {
+    border: 1px solid rgba(0, 185, 142, .14);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+
+.royal-audience-card {
+    display: block;
+    min-height: 142px;
+    padding: 20px;
+    text-decoration: none;
+    color: #0E2E50;
+}
+
+.royal-audience-card strong,
+.royal-audience-card span {
+    display: block;
+}
+
+.royal-audience-card strong {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.royal-audience-card span {
+    color: #667881;
+    line-height: 1.55;
+}
+
+.royal-audience-card:hover {
+    color: #00B98E;
+    transform: translateY(-2px);
+}
+
+.royal-stats-row {
+    margin-top: -48px;
+    position: relative;
+    z-index: 2;
+}
+
+.royal-stat-card {
+    min-height: 172px;
+    padding: 24px;
+}
+
+.royal-stat-card strong,
+.royal-stat-card span,
+.royal-stat-card small {
+    display: block;
+}
+
+.royal-stat-card strong {
+    color: #0E2E50;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.royal-stat-card span {
+    margin: 10px 0 8px;
+    color: #087b62;
+    font-weight: 800;
+}
+
+.royal-stat-card small {
+    color: #667881;
+    line-height: 1.5;
+}
+
+.royal-service-card {
+    height: 100%;
+    padding: 24px;
+}
+
+.royal-service-card h5 {
+    margin-bottom: 12px;
+}
+
+.royal-service-card p {
+    color: #667881;
+    line-height: 1.6;
+}
+
+.royal-service-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #087b62;
+    font-weight: 600;
+}
+
+.royal-service-list li + li {
+    margin-top: 6px;
+}
+
+.royal-search-band {
+    padding: 28px 0;
+}
+
+.property-item {
+    height: 100%;
+    background: #fff;
+    border: 1px solid rgba(0, 185, 142, .12);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.property-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, .12);
+}
+
+.property-image {
+    width: 100%;
+    height: 280px !important;
+    object-fit: cover;
+}
+
+.property-item .p-4 {
+    min-height: 180px;
+}
+
+.property-item .d-block.h5 {
+    line-height: 1.35;
+}
+
+.royal-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.royal-card-tags span,
+.royal-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(0, 185, 142, .1);
+    color: #087b62;
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+.royal-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.royal-detail-media {
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f4f7f6;
+}
+
+.royal-detail-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    object-fit: cover;
+    display: block;
+}
+
+.royal-detail-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #00B98E;
+    color: #fff;
+    font-weight: 700;
+}
+
+.royal-detail-panel {
+    padding: 28px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, .1);
+}
+
+.royal-detail-address {
+    color: #5f6f77;
+    font-size: 1.05rem;
+}
+
+.royal-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.royal-detail-stats div,
+.royal-owner-box,
+.royal-dashboard-link {
+    border: 1px solid rgba(0, 185, 142, .14);
+    border-radius: 8px;
+    background: #f7fbfa;
+}
+
+.royal-detail-stats div {
+    padding: 14px;
+}
+
+.royal-detail-stats i,
+.royal-detail-stats strong,
+.royal-detail-stats span {
+    display: block;
+}
+
+.royal-detail-stats strong {
+    margin: 8px 0 2px;
+    color: #0E2E50;
+}
+
+.royal-detail-stats span {
+    color: #687a82;
+    font-size: .9rem;
+}
+
+.royal-amenities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.royal-amenities span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #53666f;
+}
+
+.royal-owner-box {
+    padding: 18px;
+}
+
+.royal-dashboard-hero {
+    padding: 36px;
+    border-radius: 8px;
+    background: #eef9f6;
+}
+
+.royal-dashboard-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 110px;
+    padding: 24px;
+    color: #0E2E50;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.royal-dashboard-link:hover {
+    color: #00B98E;
+}
+
+.royal-ops-hero {
+    padding: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f4fbf9 0%, #eef6fb 100%);
+}
+
+.royal-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 170px;
+    padding: 22px;
+    border: 1px solid rgba(0, 185, 142, .14);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+
+.royal-metric-card span {
+    color: #5f6f77;
+    font-weight: 600;
+}
+
+.royal-metric-card strong {
+    color: #0E2E50;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.royal-metric-card small {
+    color: #6f8189;
+    font-size: .92rem;
+}
+
+.royal-ops-section {
+    height: 100%;
+    padding: 26px;
+    border: 1px solid rgba(0, 185, 142, .14);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+
+.royal-list-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(14, 46, 80, .08);
+}
+
+.royal-list-row:first-of-type {
+    border-top: 0;
+}
+
+.royal-list-row strong,
+.royal-list-row span,
+.royal-list-row small {
+    display: block;
+}
+
+.royal-list-row span {
+    margin-top: 4px;
+    color: #667881;
+}
+
+.royal-list-row small {
+    color: #087b62;
+    font-weight: 700;
+    text-align: right;
+}
+
+.royal-ops-section .table th {
+    color: #0E2E50;
+    font-weight: 700;
+}
+
+.royal-ops-section .table td {
+    color: #586971;
+    vertical-align: middle;
+}
+
+@media (max-width: 991.98px) {
+    .royal-audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .royal-stats-row {
+        margin-top: 0;
+    }
+
+    .royal-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .royal-detail-media,
+    .royal-detail-media img {
+        min-height: 360px;
+    }
+
+    .royal-list-row {
+        flex-direction: column;
+    }
+
+    .royal-list-row small {
+        text-align: left;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .royal-brand-title {
+        font-size: 1.15rem;
+    }
+
+    .royal-audience-card,
+    .royal-stat-card,
+    .royal-service-card {
+        padding: 18px;
+    }
+
+    .royal-detail-panel {
+        padding: 20px;
+    }
+
+    .royal-detail-stats,
+    .royal-amenities {
+        grid-template-columns: 1fr;
+    }
+}

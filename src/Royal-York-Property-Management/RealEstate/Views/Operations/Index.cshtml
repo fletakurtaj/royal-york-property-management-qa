@@ -1,0 +1,240 @@
+@model InfraStructure.ViewModels.OperationsDashboardVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Operations Hub";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Functional Coverage</p>
+            <h1 class="mb-3">Royal York Operations Hub</h1>
+            <p class="mb-0">This module brings together role management, property assets, documents, lease workflow, maintenance, payments, and analytics in one owner-facing view.</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-3">
+                <div class="royal-metric-card">
+                    <span>Active Assets</span>
+                    <strong>@Model.ActiveAssets</strong>
+                    <small>Property profiles and categorized inventory</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="royal-metric-card">
+                    <span>Occupied Assets</span>
+                    <strong>@Model.OccupiedAssets</strong>
+                    <small>Free and occupied property monitoring</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="royal-metric-card">
+                    <span>Open Tickets</span>
+                    <strong>@Model.OpenMaintenanceTickets</strong>
+                    <small>Maintenance and repair requests</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="royal-metric-card">
+                    <span>Monthly Revenue</span>
+                    <strong>$@Model.MonthlyRevenue.ToString("N0")</strong>
+                    <small>Financial reporting snapshot</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+                <section class="royal-ops-section">
+                    <h4>User Roles and Authorizations</h4>
+                    <p class="text-muted">Registration and authentication now sit alongside explicit platform roles for admins, managers, owners, and tenants.</p>
+                    @foreach (var role in Model.Roles)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@role.RoleName</strong>
+                                <span>@role.Responsibility</span>
+                            </div>
+                            <small>@role.AccessLevel</small>
+                        </div>
+                    }
+                </section>
+            </div>
+
+            <div class="col-lg-6">
+                <section class="royal-ops-section">
+                    <h4>Document and Media Uploads</h4>
+                    <p class="text-muted">Contracts, invoices, and supporting media are tracked per property profile.</p>
+                    @foreach (var document in Model.Documents)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@document.PropertyName</strong>
+                                <span>@document.Category - @document.FileName</span>
+                            </div>
+                            <small>@document.Status</small>
+                        </div>
+                    }
+                </section>
+            </div>
+
+            <div class="col-lg-6">
+                <section class="royal-ops-section">
+                    <h4>Lease Workflow Management</h4>
+                    <p class="text-muted">Application, verification, and contract signature stages are represented as a guided rental workflow.</p>
+                    @foreach (var workflow in Model.LeaseWorkflows)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@workflow.ApplicantName</strong>
+                                <span>@workflow.PropertyName - @workflow.CurrentStep</span>
+                            </div>
+                            <small>@workflow.NextAction</small>
+                        </div>
+                    }
+                </section>
+            </div>
+
+            <div class="col-lg-6">
+                <section class="royal-ops-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h4 class="mb-1">Maintenance Ticket Moderation</h4>
+                            <p class="text-muted mb-0">Tenant issues can be prioritized, delegated, and tracked through technician assignment.</p>
+                        </div>
+                        <a asp-controller="Operations" asp-action="Maintenance" class="btn btn-outline-primary">Open Tickets</a>
+                    </div>
+                    @foreach (var ticket in Model.MaintenanceTickets)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@ticket.TicketCode</strong>
+                                <span>@ticket.PropertyName - @ticket.IssueType - @ticket.AssignedTo</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <small>@ticket.Priority / @ticket.Status</small>
+                                <a asp-controller="Operations" asp-action="EditMaintenanceTicket" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-primary">Update</a>
+                            </div>
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-7">
+                <section class="royal-ops-section">
+                    <h4>Viewing Requests</h4>
+                    <p class="text-muted">New showing requests submitted from property detail pages are tracked here for follow-up.</p>
+                    @if (Model.Showings.Any())
+                    {
+                        @foreach (var showing in Model.Showings)
+                        {
+                            <div class="royal-list-row">
+                                <div>
+                                    <strong>@showing.VisitorName</strong>
+                                    <span>@showing.PropertyTitle - @showing.PreferredDate.ToString("MMM d, yyyy") at @showing.PreferredTime</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <small>@showing.Status</small>
+                                    <form asp-controller="Operations" asp-action="UpdateShowingStatus" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@showing.Id" />
+                                        <input type="hidden" name="status" value="Approved" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Approve</button>
+                                    </form>
+                                    <form asp-controller="Operations" asp-action="UpdateShowingStatus" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@showing.Id" />
+                                        <input type="hidden" name="status" value="Rejected" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No showing requests yet.</p>
+                    }
+                </section>
+            </div>
+
+            <div class="col-lg-5">
+                <section class="royal-ops-section">
+                    <h4>Online Payment Management</h4>
+                    <p class="text-muted">Rent collection can be tracked by tenant, property, payment method, and due date.</p>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Tenant</th>
+                                    <th>Property</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var payment in Model.Payments)
+                                {
+                                    <tr>
+                                        <td>@payment.TenantName</td>
+                                        <td>@payment.PropertyName</td>
+                                        <td>$@payment.Amount.ToString("N0")</td>
+                                        <td>@payment.Method</td>
+                                        <td>@payment.Status</td>
+                                        <td>@payment.DueDate.ToString("MMM d, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-7">
+                <section class="royal-ops-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h4 class="mb-1">Agreements Snapshot</h4>
+                            <p class="text-muted mb-0">Lease agreements are tracked from draft through signature.</p>
+                        </div>
+                        <a asp-controller="Operations" asp-action="Agreements" class="btn btn-outline-primary">Open Agreements</a>
+                    </div>
+                    @foreach (var agreement in Model.Agreements)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@agreement.AgreementCode</strong>
+                                <span>@agreement.PropertyTitle - @agreement.TenantName - $@agreement.MonthlyRent.ToString("N0")</span>
+                            </div>
+                            <small>@agreement.Status</small>
+                        </div>
+                    }
+                </section>
+            </div>
+
+            <div class="col-lg-5">
+                <section class="royal-ops-section">
+                    <h4>Analytics and Financial Reporting</h4>
+                    <p class="text-muted">Owner dashboards summarize occupancy, collections, maintenance speed, and portfolio mix.</p>
+                    @foreach (var metric in Model.Analytics)
+                    {
+                        <div class="royal-list-row">
+                            <div>
+                                <strong>@metric.Label</strong>
+                                <span>@metric.Detail</span>
+                            </div>
+                            <small>@metric.Value</small>
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

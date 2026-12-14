@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# Test results
+TestResults/
+*.trx
+
+# SQLite temporary files
+*.db-shm
+*.db-wal
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets
+appsettings.*.local.json
+.env

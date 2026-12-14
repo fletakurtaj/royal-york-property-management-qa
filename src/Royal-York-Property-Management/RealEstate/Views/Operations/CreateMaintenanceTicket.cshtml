@@ -1,0 +1,70 @@
+@model InfraStructure.ViewModels.MaintenanceTicketCreateVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Create Maintenance Ticket";
+    var propertyOptions = ViewBag.PropertyOptions as List<InfraStructure.ViewModels.PropertyOptionVm> ?? new();
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="royal-ops-section">
+                    <p class="text-primary fw-bold mb-2">Maintenance Request</p>
+                    <h1 class="mb-3">Create Ticket</h1>
+
+                    <form asp-action="CreateMaintenanceTicket" asp-controller="Operations" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PropertyId" class="form-label">Property</label>
+                                <select id="maintenancePropertyId" asp-for="PropertyId" class="form-select">
+                                    <option value="">Select property</option>
+                                    @foreach (var property in propertyOptions)
+                                    {
+                                        <option value="@property.Id">@property.Title</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="PropertyId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="IssueType" class="form-label">Issue Type</label>
+                                <input id="maintenanceIssueType" asp-for="IssueType" class="form-control" />
+                                <span asp-validation-for="IssueType" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="RequesterName" class="form-label">Requester Name</label>
+                                <input id="maintenanceRequesterName" asp-for="RequesterName" class="form-control" />
+                                <span asp-validation-for="RequesterName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="RequesterEmail" class="form-label">Requester Email</label>
+                                <input id="maintenanceRequesterEmail" asp-for="RequesterEmail" class="form-control" />
+                                <span asp-validation-for="RequesterEmail" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Priority" class="form-label">Priority</label>
+                                <select id="maintenancePriority" asp-for="Priority" class="form-select">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea id="maintenanceDescription" asp-for="Description" class="form-control" rows="5"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button id="maintenanceCreateSubmit" type="submit" class="btn btn-primary">Submit Ticket</button>
+                            <a asp-action="Maintenance" asp-controller="Operations" class="btn btn-outline-primary">Back to Tickets</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

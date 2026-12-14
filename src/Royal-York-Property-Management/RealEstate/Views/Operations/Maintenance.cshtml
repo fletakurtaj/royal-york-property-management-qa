@@ -1,0 +1,79 @@
+@model List<InfraStructure.ViewModels.MaintenanceTicketVm>
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Maintenance Tickets";
+    var userRole = Context.Session.GetString("UserRole") ?? string.Empty;
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Maintenance Workflow</p>
+            <h1 class="mb-3">Maintenance Tickets</h1>
+            <p class="mb-0">Track issue reports, assignments, and service progress in one place.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4 mb-4">
+            <a asp-action="CreateMaintenanceTicket" asp-controller="Operations" class="btn btn-primary">Create Ticket</a>
+            @if (userRole == "Admin" || userRole == "Manager")
+            {
+                <a asp-action="Index" asp-controller="Operations" class="btn btn-outline-primary">Back to Operations</a>
+            }
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        <div class="royal-ops-section">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Property</th>
+                                <th>Issue</th>
+                                <th>Requester</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Assigned</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ticket in Model)
+                            {
+                                <tr>
+                                    <td>@ticket.TicketCode</td>
+                                    <td>@ticket.PropertyName</td>
+                                    <td>
+                                        <strong>@ticket.IssueType</strong><br />
+                                        <small class="text-muted">@ticket.Description</small>
+                                    </td>
+                                    <td>@ticket.RequesterName</td>
+                                    <td>@ticket.Priority</td>
+                                    <td>@ticket.Status</td>
+                                    <td>@ticket.AssignedTo</td>
+                                    <td>
+                                        @if (userRole == "Admin" || userRole == "Manager")
+                                        {
+                                            <a asp-action="EditMaintenanceTicket" asp-controller="Operations" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-primary">Update</a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">No maintenance tickets available yet.</p>
+            }
+        </div>
+    </div>
+</div>

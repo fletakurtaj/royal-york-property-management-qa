@@ -1,0 +1,67 @@
+@model InfraStructure.ViewModels.PaymentRecordCreateVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Edit Payment";
+    var propertyOptions = ViewBag.PropertyOptions as List<InfraStructure.ViewModels.PropertyOptionVm> ?? new();
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <section class="royal-ops-section">
+                    <h1 class="mb-3">Edit Payment Record</h1>
+                    <form asp-action="EditPayment" asp-controller="Operations" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="Id" type="hidden" />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PropertyId" class="form-label">Property</label>
+                                <select id="paymentEditPropertyId" asp-for="PropertyId" class="form-select">
+                                    @foreach (var property in propertyOptions)
+                                    {
+                                        <option value="@property.Id">@property.Title</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="TenantName" class="form-label">Tenant Name</label>
+                                <input id="paymentEditTenantName" asp-for="TenantName" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Amount" class="form-label">Amount</label>
+                                <input id="paymentEditAmount" asp-for="Amount" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Method" class="form-label">Method</label>
+                                <input id="paymentEditMethod" asp-for="Method" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <select id="paymentEditStatus" asp-for="Status" class="form-select">
+                                    <option>Pending</option>
+                                    <option>Processing</option>
+                                    <option>Paid</option>
+                                    <option>Failed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DueDate" class="form-label">Due Date</label>
+                                <input id="paymentEditDueDate" asp-for="DueDate" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PaidOn" class="form-label">Paid On</label>
+                                <input id="paymentEditPaidOn" asp-for="PaidOn" type="date" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mt-4">
+                            <button id="paymentEditSubmit" type="submit" class="btn btn-primary">Save Changes</button>
+                            <a asp-action="Payments" asp-controller="Operations" class="btn btn-outline-primary">Back to Payments</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

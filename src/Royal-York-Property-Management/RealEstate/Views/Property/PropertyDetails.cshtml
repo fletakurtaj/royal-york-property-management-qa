@@ -1,0 +1,65 @@
+@model InfraStructure.ViewModels.PropertyDetailsVm
+
+@{
+    ViewData["Title"] = "Property Details";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-detail-layout">
+            <div class="royal-detail-media">
+                <img src="~/images/@Model.Image" alt="@Model.Title" />
+                <div class="royal-detail-badge">@Model.Choise</div>
+            </div>
+
+            <div class="royal-detail-panel">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="royal-chip">@Model.Type</span>
+                    <span class="royal-chip">@Model.Status</span>
+                    <span class="royal-chip">@Model.Furnishing</span>
+                </div>
+                <h1 class="mb-3">@Model.Title</h1>
+                <h3 class="text-primary mb-3">@Model.PriceLabel</h3>
+                <p class="royal-detail-address"><i class="fa fa-map-marker-alt text-primary me-2"></i>@Model.Address</p>
+
+                <div class="royal-detail-stats">
+                    <div>
+                        <i class="fa fa-ruler-combined text-primary"></i>
+                        <strong>@Model.SizeLabel</strong>
+                        <span>Area</span>
+                    </div>
+                    <div>
+                        <i class="fa fa-bed text-primary"></i>
+                        <strong>@Model.Rooms</strong>
+                        <span>Rooms</span>
+                    </div>
+                    <div>
+                        <i class="fa fa-bath text-primary"></i>
+                        <strong>@Model.Baths</strong>
+                        <span>Baths</span>
+                    </div>
+                </div>
+
+                <h5 class="mt-4 mb-3">Amenities</h5>
+                <div class="royal-amenities">
+                    <span><i class="fa fa-check text-primary"></i> Managed by Royal York</span>
+                    <span><i class="fa fa-check text-primary"></i> Secure access</span>
+                    <span><i class="fa fa-check text-primary"></i> Maintenance support</span>
+                    <span><i class="fa fa-check text-primary"></i> Move-in ready</span>
+                </div>
+
+                <div class="royal-owner-box mt-4">
+                    <h5>Owner Contact</h5>
+                    <p class="mb-1">@Model.ownerName</p>
+                    <p class="mb-1"><i class="fa fa-phone-alt text-primary me-2"></i>@Model.ownerContact</p>
+                    <p class="mb-0"><i class="fa fa-envelope text-primary me-2"></i>@Model.ownerEmail</p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-action="BookShowing" asp-controller="Property" asp-route-id="@Model.Id" class="btn btn-primary">Book a Viewing</a>
+                    <a asp-action="PropertyGetAll" asp-controller="Property" class="btn btn-outline-primary">Back to Listings</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

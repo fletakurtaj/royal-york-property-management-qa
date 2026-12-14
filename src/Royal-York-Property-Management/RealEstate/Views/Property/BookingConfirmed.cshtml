@@ -1,0 +1,23 @@
+@model InfraStructure.ViewModels.PropertyDetailsVm
+
+@{
+    ViewData["Title"] = "Viewing Booked";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="royal-ops-hero">
+                    <p class="text-primary fw-bold mb-2">Request Submitted</p>
+                    <h1 class="mb-3">Your showing request is in</h1>
+                    <p class="mb-4">Royal York received your booking request for <strong>@Model.Title</strong>. A manager can now review it from the operations area.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a asp-action="PropertyDetails" asp-controller="Property" asp-route-id="@Model.Id" class="btn btn-primary">Back to Property</a>
+                        <a asp-action="PropertyGetAll" asp-controller="Property" class="btn btn-outline-primary">Browse More Listings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

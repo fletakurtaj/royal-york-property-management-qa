@@ -1,0 +1,63 @@
+@model InfraStructure.ViewModels.LeaseAgreementCreateVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Create Agreement";
+    var propertyOptions = ViewBag.PropertyOptions as List<InfraStructure.ViewModels.PropertyOptionVm> ?? new();
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <section class="royal-ops-section">
+                    <h1 class="mb-3">Create Lease Agreement</h1>
+                    <form asp-action="CreateAgreement" asp-controller="Operations" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="PropertyId" class="form-label">Property</label>
+                                <select id="agreementPropertyId" asp-for="PropertyId" class="form-select">
+                                    <option value="">Select property</option>
+                                    @foreach (var property in propertyOptions)
+                                    {
+                                        <option value="@property.Id">@property.Title</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="TenantName" class="form-label">Tenant Name</label>
+                                <input id="agreementTenantName" asp-for="TenantName" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="StartDate" class="form-label">Start Date</label>
+                                <input id="agreementStartDate" asp-for="StartDate" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="EndDate" class="form-label">End Date</label>
+                                <input id="agreementEndDate" asp-for="EndDate" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="MonthlyRent" class="form-label">Monthly Rent</label>
+                                <input id="agreementMonthlyRent" asp-for="MonthlyRent" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <select id="agreementStatus" asp-for="Status" class="form-select">
+                                    <option>Draft</option>
+                                    <option>Sent</option>
+                                    <option>Signed</option>
+                                    <option>Expired</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mt-4">
+                            <button id="agreementCreateSubmit" type="submit" class="btn btn-primary">Create Agreement</button>
+                            <a asp-action="Agreements" asp-controller="Operations" class="btn btn-outline-primary">Back to Agreements</a>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@model InfraStructure.ViewModels.OperationsDashboardVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutOwner.cshtml";
+    ViewData["Title"] = "Agreements";
+}
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="royal-ops-hero">
+            <p class="text-primary fw-bold mb-2">Lease Management</p>
+            <h1 class="mb-3">Agreements</h1>
+            <p class="mb-0">Track agreement status from draft through signature with property, tenant, term, and rent details.</p>
+        </div>
+
+        <section class="royal-ops-section mt-4">
+            <div class="d-flex gap-3 mb-3">
+                <a asp-action="CreateAgreement" asp-controller="Operations" class="btn btn-primary">Create Agreement</a>
+                <a asp-action="Payments" asp-controller="Operations" class="btn btn-outline-primary">Open Payments</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Property</th>
+                            <th>Tenant</th>
+                            <th>Term</th>
+                            <th>Monthly Rent</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var agreement in Model.Agreements)
+                        {
+                            <tr>
+                                <td>@agreement.AgreementCode</td>
+                                <td>@agreement.PropertyTitle</td>
+                                <td>@agreement.TenantName</td>
+                                <td>@agreement.StartDate.ToString("MMM d, yyyy") - @agreement.EndDate.ToString("MMM d, yyyy")</td>
+                                <td>$@agreement.MonthlyRent.ToString("N0")</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span>@agreement.Status</span>
+                                        <a asp-action="EditAgreement" asp-controller="Operations" asp-route-id="@agreement.Id" class="btn btn-sm btn-outline-primary">Update</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
