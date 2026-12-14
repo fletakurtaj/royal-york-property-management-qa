@@ -1,0 +1,3 @@
+# Third-party front-end libraries and theme files: exclude from GitHub's language stats
+src/Royal-York-Property-Management/RealEstate/wwwroot/lib/** linguist-vendored
+src/Royal-York-Property-Management/RealEstate/wwwroot/theme/** linguist-vendored
